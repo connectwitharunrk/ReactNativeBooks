@@ -1,24 +1,45 @@
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, TouchableWithoutFeedback, Keyboard } from 'react-native'
 
 import { Link } from 'expo-router'
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import ThemedButton from '../../components/ThemedButton'
 import Spacer from '../../components/Spacer'
+import ThemedTextInput from '../../components/ThemedTextInput'
+import { useState } from 'react'
 
 const Register = () => {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
 
   const handleSubmit = () => {    
     // Handle registration logic here
-    console.log('Register button pressed')
+    Keyboard.dismiss()
+    console.log('Register button pressed with email:', email, 'and password:', password)
   }   
   return (
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>     
     <ThemedView style={styles.container}>
 
         <Spacer/>
         <ThemedText title={true} style={styles.title}>
             Register for an Account
         </ThemedText>
+
+        <ThemedTextInput
+            style={{ width: '80%', marginBottom: 20 }}
+            placeholder="Email"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+        />
+        <ThemedTextInput
+            style={{ width: '80%', marginBottom: 20 }}   
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+        />
 
         <ThemedButton onPress={handleSubmit}>
             <Text style={ {textAlign: 'center', color: 'white'} }>
@@ -33,6 +54,7 @@ const Register = () => {
             </ThemedText>
         </Link>
     </ThemedView>    
+    </TouchableWithoutFeedback>
   )
 }
 
