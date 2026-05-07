@@ -2,6 +2,7 @@ import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native'
 import React from 'react'
 import { Slot, Stack } from 'expo-router'
 import { Colors } from '../constants/Colors'
+import { UserProvider } from '../contexts/UserContext'
 
 const RootLayout = () => {
 
@@ -10,7 +11,7 @@ const RootLayout = () => {
   console.log(colorScheme)  
 
   return (
-    <>
+    <UserProvider>
      <StatusBar barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'}/>
      <Stack screenOptions={{
         headerStyle: {
@@ -23,7 +24,7 @@ const RootLayout = () => {
           <Stack.Screen name='(dashboard)' options={{ headerShown: false }}/>
 
         </Stack>
-    </>
+    </UserProvider>
   )
 }
 
