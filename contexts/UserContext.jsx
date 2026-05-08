@@ -28,7 +28,8 @@ export function UserProvider({ children }) {
         }
     }
 
-    function logout() {
+    async function logout() {
+        await account.deleteSession('current')
         setUser(null)
     }
     return(
