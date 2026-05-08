@@ -15,13 +15,18 @@ const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
-    const { user } = useUser()
+    const { login } = useUser()
 
-    const handleSubmit = () => {    
+    const handleSubmit = async () => {    
         // Handle login logic here
         Keyboard.dismiss()
-        console.log('User from context:', user)
         console.log('Login button pressed with email:', email, 'and password:', password);
+        try {
+            await login(email, password)  
+            console.log('User from context after login attempt:', user)
+        } catch (error) {
+            console.error('Login error:', error)
+        }
     }
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>       

@@ -7,15 +7,23 @@ import ThemedButton from '../../components/ThemedButton'
 import Spacer from '../../components/Spacer'
 import ThemedTextInput from '../../components/ThemedTextInput'
 import { useState } from 'react'
+import useUser from '../../hooks/useUser'
 
 const Register = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  const handleSubmit = () => {    
+  const { register } = useUser()
+
+  const handleSubmit = async () => {    
     // Handle registration logic here
     Keyboard.dismiss()
     console.log('Register button pressed with email:', email, 'and password:', password)
+    try {
+        await register(email, password)
+    } catch (error) {
+        console.error('Registration error:', error)
+    }
   }   
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>     
