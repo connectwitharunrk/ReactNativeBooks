@@ -7,24 +7,27 @@ import ThemedButton from '../../components/ThemedButton'
 import Spacer from '../../components/Spacer'
 import ThemedTextInput from '../../components/ThemedTextInput'
 import { useState } from 'react'
+import { Colors } from '../../constants/Colors'
 import useUser from '../../hooks/useUser'
 
 const Register = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState(null)
 
   const { register } = useUser()
 
   const handleSubmit = async () => {    
     // Handle registration logic here
     Keyboard.dismiss()
-    console.log('Register button pressed with email:', email, 'and password:', password)
+    setError(null) // Clear previous errors
     try {
         await register(email, password)
     } catch (error) {
-        console.error('Registration error:', error)
+        setError(error.message) // Display error message to the user
     }
-  }   
+  }
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>     
     <ThemedView style={styles.container}>
@@ -55,6 +58,9 @@ const Register = () => {
             </Text>
         </ThemedButton>
 
+        <Spacer/>
+        {error && <Text style={styles.error}>{error}</Text>}
+
         <Spacer height={100}/>
         <Link href="/login">
             <ThemedText style={ {textAlign: 'center'} }>
@@ -78,5 +84,14 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 18,
         marginBottom: 30,
+    },
+    error: {
+        color: Colors.warning,
+        padding: 10,
+        backgroundColor: '#f5c1c8',
+        borderColor: Colors.warning,
+        borderWidth: 1,
+        borderRadius: 5,
+        marginHorizontal: 10,
     }
 })

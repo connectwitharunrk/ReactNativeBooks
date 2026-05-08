@@ -14,6 +14,7 @@ export function UserProvider({ children }) {
             setUser(response)
         } catch (error) {
             console.error('Login error:', error)
+            throw Error(error.message)
         }
     }
     
@@ -23,6 +24,7 @@ export function UserProvider({ children }) {
             await login(username, password) // Automatically log in after registration
         } catch (error) {
             console.error('Registration error:', error)
+            throw Error(error.message)
         }
     }
 
