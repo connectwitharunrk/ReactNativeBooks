@@ -96,14 +96,12 @@ const styles = StyleSheet.create({
     input: {
         padding: 20,
         borderRadius: 6,
-        minHeight: 100,
         alignSelf: 'stretch',
         marginHorizontal: 40
     },
     multiline: {
         padding: 20,
         borderRadius: 6,
-        minHeight: 100,
         alignSelf: 'stretch',
         marginHorizontal: 40
     }
