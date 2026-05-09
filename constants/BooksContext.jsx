@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react"
-import { databases } from "../lib/appwrite"
+import { databases, client } from "../lib/appwrite"
 import { ID, Permission, Query, Role } from "react-native-appwrite"
 import useUser from "../hooks/useUser"
 
@@ -72,10 +72,26 @@ export function BooksProvider({ children }) {
     }
 
     useEffect(() => {
+        let unSubscribe
+        const channel = `databases.${DATABASE_ID}.collections.${COLLECTION_ID}.documents`
+
         if (user) { 
             fetchBooks()
+            unSubscribe = client.subscribe(channel, (response) => {
+                const { events, payload } = response
+                console.log("Received real-time event:", events, payload)
+                if(events[0].includes('create')) {
+                    setBooks(prevBooks => [...prevBooks, payload])  
+                }
+            })     
         } else {
             setBooks([])
+        }
+
+        return () => {
+            if (unSubscribe) {
+                unSubscribe()
+            }   
         }
     }, [user])  
     
