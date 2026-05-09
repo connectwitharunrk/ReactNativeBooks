@@ -1,4 +1,11 @@
-import { StyleSheet, Pressable, Text, TextInput, TouchableWithoutFeedback, Keyboard } from 'react-native'
+import { 
+    StyleSheet, 
+    Pressable, 
+    Text, 
+    TextInput, 
+    TouchableWithoutFeedback, 
+    Keyboard
+ } from 'react-native'
 import { Colors } from '../../constants/Colors'
 import { Link } from 'expo-router'
 
@@ -7,7 +14,7 @@ import ThemedText from '../../components/ThemedText'
 import Spacer from '../../components/Spacer'
 import ThemedButton from '../../components/ThemedButton'
 import ThemedTextInput from '../../components/ThemedTextInput'
-import { useState } from 'react'
+import { Activity, useState } from 'react'
 import useUser from '../../hooks/useUser'
 
 const Login = () => {
