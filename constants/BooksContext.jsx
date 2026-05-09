@@ -29,11 +29,12 @@ export function BooksProvider({ children }) {
     }
 
     async function fetchBookById(bookId) {
-        // Fetch a single book by its ID from Appwrite
-        // Example: 
-        // const response = await databases.getDocument('your-database-id', 'your-collection-id', bookId)
         try {
-            const response = await databases.getDocument(DATABASE_ID, COLLECTION_ID, bookId)
+            const response = await databases.getDocument(
+                DATABASE_ID, 
+                COLLECTION_ID, 
+                bookId
+            )
             return response
         } catch (error) {
             console.error("Error fetching book by ID:", error)
