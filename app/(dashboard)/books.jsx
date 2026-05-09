@@ -12,6 +12,7 @@ import { useState } from 'react'
   
 const Books = () => {
   const { books } = useBooks()
+  const router = useRouter()
 
   return (
     <ThemedView style={styles.container} safe={true}>
@@ -27,7 +28,7 @@ const Books = () => {
             data={books}
             keyExtractor={(item) => item.$id}
             renderItem={({ item }) => (
-                <Pressable>
+                <Pressable onPress={() => router.push(`/books/${item.$id}`)}>
                     <ThemedCard style={styles.card}>
                         <ThemedText style={styles.title}>{item.title}</ThemedText>
                         <ThemedText style={styles.author}>
