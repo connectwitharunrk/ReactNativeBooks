@@ -1,4 +1,7 @@
 import { createContext, useState } from "react"
+import { databases } from "../lib/appwrite"
+import { ID, Permission } from "react-native-appwrite"
+import useUser from "../hooks/useUser"
 
 export const BooksContext = createContext()
 
@@ -7,7 +10,7 @@ const COLLECTION_ID = 'books'
 
 export function BooksProvider({ children }) {   
     const [books, setBooks] = useState([])
-
+    const { user } = useUser()
 
     async function fetchBooks() {
         // Fetch books from Appwrite and update the state
@@ -15,7 +18,7 @@ export function BooksProvider({ children }) {
         // const response = await databases.listDocuments('your-database-id', 'your-collection-id')
         // setBooks(response.documents)
         try {
-            const response = await databases.listDocuments('your-database-id', 'your-collection-id')
+            const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID)
             setBooks(response.documents)
         } catch (error) {
             console.error("Error fetching books:", error)
@@ -27,7 +30,7 @@ export function BooksProvider({ children }) {
         // Example: 
         // const response = await databases.getDocument('your-database-id', 'your-collection-id', bookId)
         try {
-            const response = await databases.getDocument('your-database-id', 'your-collection-id', bookId)
+            const response = await databases.getDocument(DATABASE_ID, COLLECTION_ID, bookId)
             return response
         } catch (error) {
             console.error("Error fetching book by ID:", error)
@@ -36,12 +39,18 @@ export function BooksProvider({ children }) {
     }
 
     async function createBook(bookData) {
-        // Create a new book in Appwrite
-        // Example:
-        // const response = await databases.createDocument('your-database-id', 'your-collection-id', bookData)
         try {
-            const response = await databases.createDocument('your-database-id', 'your-collection-id', bookData)
-            setBooks(prevBooks => [...prevBooks, response])
+            const response = await databases.createDocument(
+                DATABASE_ID, 
+                COLLECTION_ID,
+                ID.unique(), 
+                {...bookData, userId: user.$id},
+                [
+                    Permission.read(Role.user(user.$id)),
+                    Permission.update(Role.user(user.$id)),
+                    Permission.delete(Role.user(user.$id))
+                ]
+            )
         } catch (error) {
             console.error("Error creating book:", error)
         }
@@ -52,7 +61,7 @@ export function BooksProvider({ children }) {
         // Example:     
         // await databases.deleteDocument('your-database-id', 'your-collection-id', bookId)
         try {
-            await databases.deleteDocument('your-database-id', 'your-collection-id', bookId)
+            await databases.deleteDocument(DATABASE_ID, COLLECTION_ID, bookId)
             setBooks(prevBooks => prevBooks.filter(book => book.$id !== bookId))
         } catch (error) {
             console.error("Error deleting book:", error)
@@ -66,8 +75,7 @@ export function BooksProvider({ children }) {
                 setBooks, 
                 fetchBooks, 
                 fetchBookById, 
-                createBook, 
-                updateBook, 
+                createBook,  
                 deleteBook
             }}>
             {children}
