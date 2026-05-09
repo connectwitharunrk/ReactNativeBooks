@@ -63,9 +63,6 @@ export function BooksProvider({ children }) {
     }
 
     async function deleteBook(bookId) {
-        // Delete a book by its ID from Appwrite
-        // Example:     
-        // await databases.deleteDocument('your-database-id', 'your-collection-id', bookId)
         try {
             await databases.deleteDocument(DATABASE_ID, COLLECTION_ID, bookId)
             setBooks(prevBooks => prevBooks.filter(book => book.$id !== bookId))

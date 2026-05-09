@@ -11,11 +11,24 @@ import ThemedText from '../../../components/ThemedText'
 import ThemedView from '../../../components/ThemedView'
 import ThemedCard from '../../../components/ThemedCard'
 import ThemedButton from '../../../components/ThemedButton'
+import { useRouter } from 'expo-router'
 
 const BookDetails = () => {
   const { id } = useLocalSearchParams()
-  const { fetchBookById } = useBooks()
+  const { fetchBookById, deleteBook } = useBooks()
   const [book, setBook] = useState(null)
+  const router = useRouter()
+
+    const handleDelete = async () => {  
+        try {
+            await deleteBook(id)
+            setBook(null) // Clear the book details after deletion
+            // Optionally, navigate back to the books list after deletion
+            router.push('/books')
+        } catch (error) {
+            console.error("Error deleting book:", error)
+        }
+    }
 
   useEffect(() => {
     const fetchBook = async () => {
@@ -52,6 +65,12 @@ const BookDetails = () => {
             <ThemedText>{book?.description}</ThemedText>
             <Spacer/>    
         </ThemedCard>
+
+        <ThemedButton style={styles.delete} onPress={handleDelete}>
+            <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}>
+                Delete Book
+            </Text>
+        </ThemedButton>
     </ThemedView>
   )
 }
@@ -72,5 +91,11 @@ const styles = StyleSheet.create({
         margin: 20,
         borderRadius: 12,
         padding: 20,
-    }   
+    },
+    delete: {
+        backgroundColor: Colors.warning,
+        marginHorizontal: 20,   
+        padding: 15,
+        borderRadius: 8,
+    }
 })
