@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { useLocalSearchParams } from 'expo-router'
 import { useState, useEffect } from 'react'
-import { useBooks } from '../../../hooks/useBooks'
+import useBooks from '../../../hooks/useBooks'
 import { Ionicons } from '@expo/vector-icons'
 import { Colors } from '../../../constants/Colors'
 
@@ -39,12 +39,19 @@ const BookDetails = () => {
   return (
     <ThemedView safe={true} style={styles.container}>
         <Spacer/>
-        <ThemedText style={styles.title}>{book?.title}</ThemedText>
-        <ThemedText>Written by: {book?.author}</ThemedText>
-        <Spacer/>
+        <ThemedCard style={styles.card}>
+            <ThemedText style={styles.title}>{book?.title}</ThemedText>
+            <ThemedText>Written by: {book?.author}</ThemedText>
+            <Spacer/>
 
-        <ThemedText style={styles.description}>{book?.description}</ThemedText>
-        <Spacer/>
+            <ThemedText title={true}>
+                Book Description:
+            </ThemedText>
+            <Spacer height={10}/>
+
+            <ThemedText>{book?.description}</ThemedText>
+            <Spacer/>    
+        </ThemedCard>
     </ThemedView>
   )
 }
@@ -58,11 +65,12 @@ const styles = StyleSheet.create({
     },
     title: {
         fontWeight: 'bold', 
-        textAlign: 'center',
-        fontSize: 18
+        marginVertical: 10,
+        fontSize: 22
     },
-    description: {
-        fontSize: 16,
-        lineHeight: 22
+    card: {
+        margin: 20,
+        borderRadius: 12,
+        padding: 20,
     }   
 })
