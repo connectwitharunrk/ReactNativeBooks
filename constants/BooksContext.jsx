@@ -54,6 +54,8 @@ export function BooksProvider({ children }) {
                     Permission.delete(Role.user(user.$id))
                 ]
             )
+            // Add the newly created book directly to avoid waiting for real-time event
+            setBooks(prevBooks => [...prevBooks, response])
         } catch (error) {
             console.error("Error creating book:", error)
         }
@@ -81,7 +83,18 @@ export function BooksProvider({ children }) {
                 const { events, payload } = response
                 console.log("Received real-time event:", events, payload)
                 if(events[0].includes('create')) {
-                    setBooks(prevBooks => [...prevBooks, payload])  
+                    // Prevent duplicate: only add if not already in the list
+                    setBooks(prevBooks => {
+                        const exists = prevBooks.some(book => book.$id === payload.$id)
+                        if (!exists) {
+                            return [...prevBooks, payload]
+                        }
+                        return prevBooks
+                    })
+                }
+                if(events[0].includes('delete')) {
+                    // Remove deleted book from list
+                    setBooks(prevBooks => prevBooks.filter(book => book.$id !== payload.$id))
                 }
             })     
         } else {

@@ -43,7 +43,6 @@ const Books = () => {
                 </ThemedText>
             }
         />
-        
     </ThemedView>
   )
 }
